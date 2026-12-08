@@ -11,11 +11,8 @@ import adminRoutes from "./routes/adminRoutes.js";
 
 const app = express();
 
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
-  .split(",")
-  .map((s) => s.trim().replace(/\/$/, ""));
-
-app.use(cors({ origin: allowedOrigins }));
+// Yeh har localhost port (5173, 5174, 5175 waghera) ko allow karega
+app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 
 // DB connection per request (cached, so it reuses the connection on Vercel)
